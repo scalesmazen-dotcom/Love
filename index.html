@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tracking with love</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="With love">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&family=Aref+Ruqaa:wght@700&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffe8f4;--card:#fff;--ink:#46205c;--pink:#ff5fa2;--purple:#8b5cf6;--peach:#ffc2a1;--mint:#a8ecd4;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#241432;--card:#371f4a;--ink:#ffeaf6;--peach:#8a4f45;--mint:#24634f;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 'Baloo Bhaijaan 2','Comic Sans MS',cursive;padding:env(safe-area-inset-top) 14px 110px}
+main{max-width:460px;margin:auto}
+h1{font-size:24px;margin:14px 0;display:flex;justify-content:space-between;align-items:center}
+h2{font-size:20px;margin:0 0 6px}
+.c{background:var(--card);border:3px solid var(--ink);border-radius:26px;box-shadow:0 5px 0 var(--ink);padding:16px;margin-bottom:18px}
+button,input,textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:7px 13px}
+button{cursor:pointer;transition:transform .15s}
+button:active{transform:scale(.9)}
+.on,.big{background:var(--pink);color:#2b0f3a}
+.big{width:100%;font-weight:800;margin-top:10px}
+input,textarea{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.blob{width:170px;height:170px;margin:6px auto 14px;background:var(--pink);border:4px solid var(--ink);border-radius:48% 52% 45% 55%/55% 52% 48% 45%;display:grid;place-content:center;text-align:center;color:#2b0f3a;animation:wob 4s ease-in-out infinite}
+.blob b{font-size:52px;line-height:1}
+@keyframes wob{50%{border-radius:55% 45% 52% 48%/46% 46% 54% 54%;transform:translateY(-7px)}}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.cal button{padding:5px 0;border-radius:50%;aspect-ratio:1}
+.cal .p{background:var(--pink);color:#2b0f3a}.cal .f{background:var(--peach)}.cal .v{background:var(--mint)}.cal .t{border:4px solid var(--purple)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:5px;background:var(--card);border-top:3px solid var(--ink);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+nav button{border:0;font-size:12px;padding:4px 10px}
+nav span{display:block;font-size:22px}
+#intro{position:fixed;inset:0;z-index:9;background:var(--bg);display:grid;place-content:center;text-align:center;padding:30px;font-size:27px;font-weight:800;animation:out .8s 3.2s forwards}
+#intro div{animation:pop 1.2s cubic-bezier(.2,1.4,.4,1) both}
+#intro i{display:block;font-size:80px;font-style:normal}
+@keyframes pop{from{opacity:0;transform:scale(.4) translateY(40px)}}
+@keyframes out{to{opacity:0;visibility:hidden}}
+img{max-width:100%;border-radius:20px}
+summary{font-weight:800;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.blob,#intro div{animation:none}}
+body{font-family:Quicksand,Tajawal,sans-serif;background:linear-gradient(160deg,var(--bg),#e6dcff) fixed;min-height:100vh;-webkit-tap-highlight-color:transparent}
+@media (prefers-color-scheme:dark){body{background:linear-gradient(160deg,#241432,#31184a) fixed}}
+h1,h2,#intro{font-family:'Dancing Script','Aref Ruqaa',cursive;font-weight:700}
+h1{font-size:32px}h2{font-size:27px;line-height:1.3}
+.c{border:1px solid #b99bff55;box-shadow:0 12px 32px #8b5cf62e;border-radius:30px;padding:20px}
+button,input,textarea{border:1px solid #b99bff88;transition:transform .25s cubic-bezier(.2,1.6,.4,1),background-color .3s,box-shadow .3s}
+.on,.big{background:linear-gradient(135deg,#ff8cc3,#c3a6ff);border-color:transparent;box-shadow:0 6px 16px #ff5fa255}
+.big{padding:12px;font-weight:700}
+.blob{border:0;background:radial-gradient(circle at 35% 30%,#ffd3e8,#ff7fb8 55%,#b794ff);box-shadow:0 18px 40px #c05fd055;animation-duration:6s}
+nav{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:460px;margin:auto;padding:8px 4px;border:1px solid #b99bff55;border-radius:30px;background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px #8b5cf640}
+nav button{background:transparent;border:0;box-shadow:none}
+nav button.on{background:linear-gradient(135deg,#ff8cc3,#c3a6ff)}
+#intro{font-size:38px;line-height:1.7;animation:out 1s 3.6s ease forwards}
+#intro div{animation:soft 2s ease both}
+@keyframes soft{from{opacity:0;transform:translateY(18px);filter:blur(8px)}}
+.in{animation:rise .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){.in,#intro div{animation:none}}
+h1{gap:10px}h1 button{font:700 15px Quicksand,Tajawal,sans-serif;flex:none}
+p{margin:10px 0}.c{text-align:center}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:16px}
+.day{padding:6px 0;line-height:1.2;animation:rise .5s both}.day *{display:block}.day em{width:6px;height:6px;margin:3px auto 0;border-radius:9px}.day em.dot{background:var(--purple)}
+.ring{position:relative;width:230px;height:230px;margin:0 auto 12px}.ring>svg{width:100%;height:100%;fill:none;stroke-width:13;stroke-linecap:round}
+.arc{animation:draw 1.6s cubic-bezier(.2,.8,.2,1)}@keyframes draw{from{stroke-dashoffset:var(--from)}}
+.ring .blob{position:absolute;inset:30px;width:auto;height:auto;margin:0;justify-items:center}.blob b{font-size:26px;line-height:1.4}
+.num{font-size:40px;font-weight:700;color:var(--pink);margin:0}
+.water{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.water .full{background:#a9d8ff;color:#1d4f8f}.water .full svg{fill:#4aa8ff;animation:pop2 .5s}
+@keyframes pop2{50%{transform:scale(1.35)}}
+.garden{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.garden figure{margin:0;font-size:13px;line-height:1.4}
+.flower{animation:sway 4s ease-in-out infinite}@keyframes sway{50%{transform:rotate(22deg) scale(1.08)}}
+.mood{width:calc(33.33% - 6px);display:grid;justify-items:center}
+.key{display:inline-block;width:14px;height:14px;border-radius:5px;margin-inline-end:8px;background:var(--mint)}.key.p{background:var(--pink)}.key.f{background:var(--peach)}
+.petal{position:fixed;top:-20px;width:12px;height:18px;border-radius:80% 0;z-index:8;pointer-events:none;animation:fall 2s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.day,.arc,.flower,.petal{animation:none}}
+.cal{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal button{width:100%;min-width:0;height:38px;aspect-ratio:auto;padding:0;border-radius:14px;box-shadow:none}
+main{position:relative;z-index:1}nav{z-index:5}nav button{padding:4px 6px;min-width:0}
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#sky span{position:absolute;top:100%;animation:float linear infinite;color:#ff8cc3;opacity:.7}#sky b{display:block;animation:spin 4s ease-in-out infinite alternate}
+#sky.glow b{animation:spin 4s ease-in-out infinite alternate,hue 3s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-115vh)}}@keyframes spin{from{transform:rotate(-25deg)}to{transform:rotate(25deg) scale(1.3)}}
+@keyframes hue{0%{color:#ff5fa2}50%{color:#8b5cf6;opacity:.3}100%{color:#ffb020}}
+#arena{position:relative;height:230px}#arena button{position:absolute;min-width:96px;font-weight:700;white-space:nowrap}
+#yes{left:calc(50% - 48px);top:10px}#no{left:calc(50% - 48px);top:100px;transition:left .3s,top .3s}
+#boom{position:fixed;inset:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;place-items:center;overflow:hidden;background:linear-gradient(135deg,#ffb3d5,#c9adff);font:700 28px 'Dancing Script','Aref Ruqaa',cursive}
+#boom span{animation:burst .6s cubic-bezier(.2,1.8,.4,1) both}@keyframes burst{from{opacity:0;transform:scale(0)}}
+.squish{animation:squish .6s!important}@keyframes squish{30%{transform:scale(1.2,.8)}60%{transform:scale(.9,1.1)}}
+@media (prefers-reduced-motion:reduce){#sky{display:none}#boom span,.squish{animation:none!important}}
+#intro{animation:none;cursor:pointer}#intro.go{animation:out 1s 3.5s ease forwards}
+#intro small{display:block;font:500 15px/1.6 Quicksand,Tajawal,sans-serif;margin-top:30px;animation:glowtap 2s ease-in-out infinite}@keyframes glowtap{50%{opacity:.3}}
+.meter{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:start;margin:10px 0}.meter i{grid-column:1/-1;height:12px;border-radius:9px;background:#b99bff33;overflow:hidden}
+.meter u{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff8cc3,#8b5cf6);animation:grow 1s cubic-bezier(.2,.8,.2,1) both}@keyframes grow{from{width:0}}
+</style></head><body>
+<div id="intro"><div>a little project for my lovely wife<br><span dir="rtl">مشروع صغير لزوجتي الجميلة</span><small>Tap to open<br>اضغطي للدخول</small></div></div>
+<div id="sky" aria-hidden="true"></div><main id="app"></main><nav id="nav"></nav>
+<script>
+const KEY='twl1';
+let S={lang:'en',cyc:28,days:{},partner:''},broken=false;
+try{const r=localStorage.getItem(KEY);if(r)S={...S,...JSON.parse(r)}}catch(e){broken=true}
+const t=(en,ar)=>S.lang=='ar'?ar:en;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alertBox()}};
+const alertBox=()=>{broken=true};
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const D=s=>new Date(s+'T12:00');
+const add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)};
+const diff=(a,b)=>Math.round((D(b)-D(a))/864e5);
+const today=()=>iso(new Date());
+const nice=s=>D(s).toLocaleDateString(t('en-GB','ar-EG'),{day:'numeric',month:'short'});
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const bled=k=>S.days[k]&&S.days[k].p>0;
+let tab='home',sel=today(),month=0,img='';
+function stats(){
+ const starts=Object.keys(S.days).sort().filter(k=>k<=today()&&bled(k)&&!bled(add(k,-1))&&!bled(add(k,-2)));
+ const L=starts.slice(1).map((s,i)=>diff(starts[i],s)).filter(n=>n>=15&&n<=60).slice(-6);
+ const avg=L.length?L.reduce((a,b)=>a+b)/L.length:S.cyc;
+ const sd=L.length?Math.sqrt(L.reduce((a,b)=>a+(b-avg)**2,0)/L.length):4;
+ const last=starts.at(-1),len=Math.round(avg),range=Math.max(2,Math.ceil(sd));
+ const next=last&&add(last,len);
+ const conf=L.length>=4&&sd<=2?t('Good','جيدة'):L.length>=2&&sd<=4?t('Medium','متوسطة'):t('Low, keep logging','ضعيفة، استمري في التسجيل');
+ return{last,len,range,next,conf,day:last&&diff(last,today())+1,left:last&&diff(today(),next)}
+}
+function phase(s){
+ if(!s.last)return['',t('Log your last period to start','سجّلي آخر دورة للبدء'),''];
+ if(bled(today()))return['',t('Period','الدورة'),t('Rest, warmth and water help. Be gentle with yourself.','الراحة والدفء والماء يساعدون. كوني لطيفة مع نفسك.')];
+ if(s.left<-s.range)return['',t('Period is late','الدورة متأخرة'),t('Stress or illness can delay it. If pregnancy is possible, take a test. See a doctor if it stays away.','التوتر أو المرض قد يؤخرها. إذا كان الحمل ممكناً فاعملي اختباراً، وراجعي الطبيبة إذا استمر التأخير.')];
+ const ov=s.len-14;
+ if(s.day<ov-4)return['',t('Follicular phase','المرحلة الجريبية'),t('Energy often rises now.','الطاقة غالباً تزيد الآن.')];
+ if(s.day<=ov+1)return['',t('Likely fertile days','أيام خصوبة محتملة'),t('An estimate only. Never use it to prevent pregnancy.','تقدير فقط. لا تعتمدي عليه لمنع الحمل.')];
+ return['',t('Luteal phase','المرحلة الأصفرية'),t('Cravings, bloating or mood swings are common.','الرغبة في الأكل والانتفاخ وتقلب المزاج أمور شائعة.')]
+}
+const svg=(d,z=24)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const mouth=['M7 13q5 7 10 0z','M8 14q4 4 8 0','M8 15h8','M8 17q4-4 8 0','M8 17q4-5 8 0M6 7l4 2M18 7l-4 2','M10 15h4'];
+const face=(i,z=34)=>svg(`<circle cx="12" cy="12" r="11"/><path d="${i==5?'M7 10h3M14 10h3':'M8.5 9.5v.5M15.5 9.5v.5'}${mouth[i]}"/>`,z);
+const moodNames=[['Joyful','سعيدة'],['Good','بخير'],['Okay','عادية'],['Sad','حزينة'],['Angry','غاضبة'],['Sleepy','نعسانة']];
+const ic={play:'<rect x="2" y="7" width="20" height="11" rx="5.500"/><path d="M8 10v5M5.500 12.500h5M16 11v.1M18 14v.1"/>',home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',log:'<path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/>',guide:'<path d="M12 6C9 3 5 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-2-1-6-2-9 1v14"/>',share:'<path d="M12 20S3 15 3 8.5C3 4 9 3 12 7c3-4 9-3 9 1.5C21 15 12 20 12 20z"/>'};
+const goals=[[1,'First step','أول خطوة'],[3,'Sprout','برعم'],[7,'Full week','أسبوع كامل'],[14,'Blooming','تفتّح'],[30,'One month','شهر كامل'],[100,'Legend','أسطورة']];
+const stick={heart:'<path d="M12 21S3 15 3 8.500C3 4 9 3 12 7c3-4 9-3 9 1.500C21 15 12 21 12 21z"/>',star:'<path d="M12 2l3 6.500 7 .8-5 5 1.300 7L12 18l-6.300 3.300 1.300-7-5-5 7-.8z"/>',cat:'<path d="M4 3l5 4h6l5-4v11c0 10-16 10-16 0z"/><path d="M9 12v1M15 12v1M10 16q2 2 4 0" stroke="#46205c" fill="none"/>',moon:'<path d="M15 3a9.500 9.500 0 100 18C8 17 8 7 15 3z"/>',bow:'<path d="M12 12L3 6v12zM12 12l9-6v12z"/><circle cx="12" cy="12" r="3"/>',cloud:'<path d="M7 19a5 5 0 010-10 6 6 0 0111.500 1.500A4.500 4.500 0 0118 19z"/>'};
+const art=(k,z)=>svg(stick[k],z).replace('fill="none"','fill="currentColor"');
+const jokes=[['Feed me chocolate.','أطعمني شوكولاتة.'],['I am not moody, you are.','أنا لست متقلبة المزاج، أنت!'],['Blanket. Now.','البطانية. حالاً.'],['Boop! You found me.','بوب! لقد وجدتني.'],['Nap o’clock.','حان وقت القيلولة.'],['You’re doing great.','أنتِ رائعة.']];
+let noCount=0,popped=0,skyKey;
+function sky(){const L=S.stk||['heart','star'],key=L.join()+S.glow;if(key==skyKey)return;skyKey=key;const el=document.getElementById('sky');el.className=S.glow===false?'':'glow';el.innerHTML=L.length?Array.from({length:9},(_,i)=>`<span style="left:${i*11+2}%;animation-duration:${11+i%4*3}s;animation-delay:-${i*2.300}s"><b style="animation-delay:-${i}s">${art(L[i%L.length],22+i%3*8)}</b></span>`).join(''):''}
+function play(){noCount=0;popped=0;const L=S.stk||['heart','star'];
+ return card(t('marry me?','تتزوجيني؟'),`<div id="arena"><button id="yes">${t('Yes','نعم')}</button><button id="no">${t('No','لا')}</button></div>`)
+ +card(t('Pop the grumpies','فرقعي العصبية'),`<div class="water">${Array.from({length:12},()=>`<button class="pop" aria-label="pop">${face(4,30)}</button>`).join('')}</div><button class="big" data-go="play">${t('Play again','العبي مرة أخرى')}</button>`)
+ +card(t('Your floating stickers','ملصقاتك الطائرة'),`<div class="water">${Object.keys(stick).map(k=>`<button data-k="${k}" aria-label="${k}" class="${L.includes(k)?'on':''}">${art(k,28)}</button>`).join('')}</div><button class="big" id="mute">${S.mute?t('Turn sounds on','شغّلي الأصوات'):t('Turn sounds off','أطفئي الأصوات')}</button><button class="big" id="glow">${S.glow===false?t('Turn colors on','شغّلي الألوان'):t('Turn colors off','أطفئي الألوان')}</button>`)
+}
+function boom(){if(document.getElementById('boom'))return;sfx('boom');const o=document.createElement('div');o.id='boom';o.innerHTML=Array.from({length:44},(_,i)=>`<span style="animation-delay:${i*37%44*14}ms;color:${['#d6247a','#6d28d9','#fff','#46205c'][(i+(i>>2))%4]};rotate:${i*47%40-20}deg">${t('Yes!','نعم!')}</span>`).join('');document.body.append(o);party();setTimeout(()=>{o.remove();draw()},2600)}
+function insights(){const s=stats(),runs=[];Object.keys(S.days).sort().filter(bled).forEach(k=>{if(bled(add(k,-1)))runs[runs.length-1]++;else runs.push(1)});const c={};Object.values(S.days).forEach(d=>(d.s||[]).forEach(i=>c[i]=(c[i]||0)+1));const top=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];
+ return card(t('Your patterns','أنماطك'),`<p>${t('Cycle length: ','طول الدورة: ')}${s.len} ${t('days','يوم')}<br>${t('Period length: ','مدة النزيف: ')}${runs.length?Math.round(runs.reduce((a,b)=>a+b)/runs.length)+' '+t('days','يوم'):'–'}<br>${t('Most common symptom: ','أكثر عرض متكرر: ')}${top?t(...syms[top]):'–'}</p>`)}
+const more=[['Slept well','نمت جيداً'],['Slept badly','نمت بصعوبة'],['High energy','طاقة عالية'],['Low energy','طاقة قليلة'],['Exercised','تمرنت'],['Glowing skin','بشرة مشرقة'],['Oily skin','بشرة دهنية'],['Upset tummy','اضطراب المعدة'],['Took my pill','أخذت الحبة']];
+function forecast(){const s=stats();if(!s.last)return'';const o=s.len-14,i=bled(today())?0:s.day<o-4?1:s.day<=o+1?2:3,v=[[90,95,20,60],[40,40,85,15],[35,60,95,10],[85,70,45,80]][i];
+ return card(t('Today’s silly forecast','توقعات اليوم المضحكة'),[['Chocolate need','الحاجة للشوكولاتة'],['Hug need','الحاجة للأحضان'],['Energy','الطاقة'],['Drama level','مستوى الدراما']].map((n,j)=>`<div class="meter"><span>${t(...n)}</span><bdi>${v[j]}%</bdi><i><u style="width:${v[j]}%;animation-delay:${j*150}ms"></u></i></div>`).join('')+`<p><small>${t('Just for fun, not science.','للمرح فقط وليست علمية.')}</small></p>`)}
+function past(){const st=Object.keys(S.days).sort().filter(k=>bled(k)&&!bled(add(k,-1))&&!bled(add(k,-2)));
+ return card(t('Cycle history','سجل الدورات'),st.length<2?`<p>${t('Log two periods to see your history.','سجّلي دورتين ليظهر السجل.')}</p>`:st.slice(1).map((s,i)=>{const n=diff(st[i],s);return`<div class="meter"><span>${nice(st[i])}</span><bdi>${n} ${t('days','يوم')}</bdi><i><u style="width:${Math.min(100,n*2.2)}%"></u></i></div>`}).slice(-6).reverse().join(''))}
+function chill(){if(S.mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const now=ac.currentTime;
+ const note=(f,d,len,v)=>{const o=ac.createOscillator(),g=ac.createGain(),a=now+d;o.frequency.value=f;g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(v,a+len*.3);g.gain.linearRampToValueAtTime(0,a+len);o.connect(g);g.connect(ac.destination);o.start(a);o.stop(a+len)};
+ [130.8,196,329.6,493.9,587.3].forEach((f,i)=>note(f,i*.15,5,.07));[784,988,1175,1568,1319].forEach((f,i)=>note(f,.5+i*.45,1.8,.05))}catch(e){}}
+const logged=()=>Object.keys(S.days).length;
+const flower=(on)=>`<svg width="52" height="52" viewBox="-12 -12 24 24" class="${on?'flower':''}">${[0,72,144,216,288].map(a=>`<circle r="4.6" cy="-5.6" transform="rotate(${a})" fill="${on?'#ff8cc3':'#8884'}"/>`).join('')}<circle r="4" fill="${on?'#ffd66b':'#8886'}"/></svg>`;
+function party(){for(let i=0;i<28;i++){const e=document.createElement('i');e.className='petal';e.style.cssText=`left:${Math.random()*96}%;background:${['#ff8cc3','#c3a6ff','#ffd66b','#8fe3c4'][i%4]};animation-delay:${Math.random()*.5}s`;document.body.append(e);setTimeout(()=>e.remove(),2800)}}
+const syms=[['Cramps','تقلصات'],['Headache','صداع'],['Bloating','انتفاخ'],['Cravings','اشتهاء الأكل'],['Back pain','ألم الظهر'],['Acne','حبوب'],['Tired','تعب']];
+const flows=[['None','لا يوجد'],['Light','خفيف'],['Medium','متوسط'],['Heavy','غزير']];
+const card=(h,b)=>`<div class="c">${h?`<h2>${h}</h2>`:''}${b}</div>`;
+function home(){
+ const s=stats(),[,n,tip]=phase(s),d=S.days[today()]||{},w=d.w||0,c=2*Math.PI*88,frac=s.last?Math.min(1,s.day/s.len):0;
+ let streak=0,k=S.days[today()]?today():add(today(),-1);while(S.days[k]){streak++;k=add(k,-1)}
+ const week=[-6,-5,-4,-3,-2,-1,0].map((o,i)=>{const k=add(today(),o);return`<button data-d="${k}" class="day ${bled(k)?'on':''}" style="animation-delay:${i*70}ms"><small>${D(k).toLocaleDateString(t('en-GB','ar-EG'),{weekday:'narrow'})}</small><b>${D(k).getDate()}</b><em class="${S.days[k]?'dot':''}"></em></button>`}).join('');
+ const next=goals.find(g=>g[0]>logged());
+ return `<div class="week">${week}</div>`
+ +card('',`<div class="ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" stroke="#b99bff33"/><circle class="arc" cx="100" cy="100" r="88" stroke="url(#g)" stroke-dasharray="${c}" style="--from:${c};stroke-dashoffset:${c*(1-frac)}" transform="rotate(-90 100 100)"/><defs><linearGradient id="g"><stop stop-color="#ff5fa2"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs></svg><div class="blob">${face(bled(today())?2:1,58)}<b>${s.last?t('Day ','يوم ')+s.day:t('Hello','أهلاً')}</b></div></div><p id="joke">${t('Tap my face','اضغطي على وجهي')}</p><h2>${n}</h2><p>${tip}</p><button class="big" data-go="log">${t('Log today','سجّلي اليوم')}</button>`)
+ +(s.last?card(t('Next period','الدورة القادمة'),`<p class="num">${s.left>0?s.left+' '+t('days','يوم'):t('Due now','موعدها الآن')}</p><p>${nice(add(s.next,-s.range))} – ${nice(add(s.next,s.range))}<br>${t('Confidence: ','دقة التوقع: ')}${s.conf}</p>`):'')
+ +forecast()+card(t('Water today','الماء اليوم'),`<div class="water">${[1,2,3,4,5,6,7,8].map(i=>`<button data-w="${i}" aria-label="${i}" class="${i<=w?'full':''}">${svg('<path d="M12 3s7 7.5 7 12a7 7 0 01-14 0c0-4.500 7-12 7-12z"/>',26)}</button>`).join('')}</div><p dir="ltr">${w} / 8</p>`)
+ +card(t('Your garden','حديقتك'),`<p>${t('Days logged: ','أيام مسجلة: ')}${logged()}<br>${t('Daily streak: ','أيام متتالية: ')}${streak}</p><div class="garden">${goals.map(g=>`<figure>${flower(logged()>=g[0])}<figcaption>${t(g[1],g[2])}<br>${g[0]}</figcaption></figure>`).join('')}</div>${next?`<p>${t('Next flower in ','الزهرة التالية بعد ')}${next[0]-logged()} ${t('days','يوم')}</p>`:''}`)
+}
+function log(){
+ const d=S.days[sel]||{};
+ return card(t('How was the day?','كيف كان يومك؟'),`<input type="date" id="date" value="${sel}" max="${today()}">
+ <p>${t('Flow','النزيف')}</p><div class="row">${flows.map((f,i)=>`<button data-p="${i}" class="${d.p===i?'on':''}">${t(...f)}</button>`).join('')}</div>
+ <p>${t('Mood','المزاج')}</p><div class="row">${moodNames.map((m,i)=>`<button data-m="${i}" class="mood ${d.m===i?'on':''}">${face(i)}<small>${t(...m)}</small></button>`).join('')}</div>
+ <p>${t('Symptoms','الأعراض')}</p><div class="row">${syms.map((x,i)=>`<button data-s="${i}" class="${(d.s||[]).includes(i)?'on':''}">${t(...x)}</button>`).join('')}</div>
+ <p>${t('More to track','المزيد')}</p><div class="row">${more.map((x,i)=>`<button data-x="${i}" class="${(d.x||[]).includes(i)?'on':''}">${t(...x)}</button>`).join('')}</div>
+ <textarea id="note" placeholder="${t('Private note','ملاحظة خاصة')}">${esc(d.n)}</textarea><p>${t('Saves as you tap','يُحفظ تلقائياً')}</p>`)
+}
+function cal(){
+ const now=new Date(),f=new Date(now.getFullYear(),now.getMonth()+month,1,12),s=stats();
+ let h='<div></div>'.repeat(f.getDay());
+ for(let d=new Date(f);d.getMonth()==f.getMonth();d.setDate(d.getDate()+1)){
+  const k=iso(d);let c=bled(k)?'p':'';
+  if(s.last&&k>today()){const x=((diff(s.last,k)%s.len)+s.len)%s.len;if(diff(s.last,k)>=s.len&&x<5)c='f';else if(x>=s.len-19&&x<=s.len-13)c='v'}
+  h+=`<button data-d="${k}" class="${c} ${k==today()?'t':''}">${d.getDate()}</button>`
+ }
+ return card(f.toLocaleDateString(t('en-GB','ar-EG'),{month:'long',year:'numeric'}),`<div class="row"><button data-mo="-1">${t('Earlier','السابق')}</button><button data-mo="1">${t('Later','التالي')}</button></div><div class="cal">${h}</div><p><i class="key p"></i>${t('period','دورة')}<br><i class="key f"></i>${t('expected period','دورة متوقعة')}<br><i class="key v"></i>${t('likely fertile (estimate)','خصوبة محتملة (تقدير)')}</p>`)
+}
+const guide=[
+[['What is a normal cycle?','ما هي الدورة الطبيعية؟'],['Usually 21–35 days, counted from the first day of one period to the next. Bleeding usually lasts 2–7 days.','عادة من 21 إلى 35 يوماً، من أول يوم في الدورة إلى أول يوم في التالية. النزيف عادة من يومين إلى 7 أيام.']],
+[['Easing cramps','تخفيف التقلصات'],['A heat pad, gentle walking, sleep, and a pharmacy painkiller taken as its label says.','قربة دافئة، مشي خفيف، نوم، ومسكن من الصيدلية حسب تعليمات العبوة.']],
+[['See a doctor if','راجعي الطبيبة إذا'],['You soak a pad every hour for several hours, bleed over 7 days, bleed between periods or after sex, miss 3 months, or have pain that stops normal life. Fainting or very heavy bleeding needs urgent care.','امتلأت الفوطة كل ساعة لعدة ساعات، أو استمر النزيف أكثر من 7 أيام، أو حدث بين الدورات أو بعد العلاقة، أو انقطعت 3 أشهر، أو منعك الألم من حياتك الطبيعية. الإغماء أو النزيف الشديد جداً يحتاج طوارئ.']],
+[['For partners','للشريك'],['Ask what she needs. Bring a warm drink or heat pad, take over a chore, and be patient. Don’t blame feelings on her period.','اسألها ماذا تحتاج. أحضر مشروباً دافئاً أو قربة، وساعد في البيت، واصبر. لا تنسب مشاعرها للدورة.']]];
+function share(){
+ return card(t('Send a love snapshot','أرسلي لقطة بحب'),`<input id="partner" placeholder="${t('Partner’s name','اسم الشريك')}" value="${esc(S.partner)}"><button class="big" id="snap">${t('Make my snapshot','اعملي اللقطة')}</button>${img?`<p><img src="${img}" alt=""></p><button class="big" id="send">${t('Send it','إرسال')}</button><p>${t('Or press and hold the picture to save it.','أو اضغطي مطولاً على الصورة لحفظها.')}</p>`:''}`)
+ +card(t('Keep your data safe','احفظي بياناتك'),`<p>${t('Data stays on this phone. Once a month, copy a backup and paste it in a chat with yourself.','البيانات على هذا الهاتف فقط. مرة كل شهر انسخي نسخة احتياطية وألصقيها في محادثة مع نفسك.')}</p><button id="copy">${t('Copy backup','انسخي النسخة')}</button><p><textarea id="back" placeholder="${t('Paste a backup here','ألصقي النسخة هنا')}"></textarea></p><button id="restore">${t('Restore','استرجاع')}</button><p id="msg"></p>`)
+}
+function snapshot(){
+ const s=stats(),[,n]=phase(s),c=document.createElement('canvas');c.width=c.height=800;const x=c.getContext('2d');
+ x.fillStyle='#d9c2ff';x.fillRect(0,0,800,800);x.fillStyle='#ff8fc0';x.strokeStyle='#46205c';x.lineWidth=10;
+ x.beginPath();x.ellipse(400,330,210,190,0,0,7);x.fill();x.stroke();
+ const txt=(v,y,z)=>{x.fillStyle='#46205c';x.textAlign='center';x.font=`700 ${z}px Quicksand,Tajawal,sans-serif`;x.fillText(v,400,y,740)};
+ x.lineCap='round';x.beginPath();x.arc(330,300,14,0,7);x.arc(470,300,14,0,7);x.fillStyle='#46205c';x.fill();x.beginPath();x.arc(400,340,70,.4,2.74);x.stroke();
+ txt((S.partner?S.partner+', ':'')+t('a little update','هذه آخر أخباري'),90,42);
+ txt(n,600,46);if(s.next)txt(t('Next period around ','الدورة القادمة حوالي ')+nice(s.next),665,36);
+ txt(t('Snacks and hugs welcome','الشوكولاتة والأحضان مطلوبة'),735,36);
+ img=c.toDataURL()
+}
+let shown='';
+document.getElementById('intro').onclick=function(){if(this.className)return;this.className='go';chill()};
+function draw(){
+ sky();
+ if(shown!=tab+S.lang){shown=tab+S.lang;app.classList.remove('in');void app.offsetWidth;app.classList.add('in');scrollTo(0,0)}
+ document.documentElement.lang=S.lang;document.documentElement.dir=t('ltr','rtl');
+ app.innerHTML=`<h1>${t('Tracking with love','نتابع بحب')}<button id="lang">${t('عربي','English')}</button></h1>`+(broken?card('',t('Saving is blocked. Turn off private browsing.','الحفظ متوقف. أغلقي التصفح الخاص.')):'')+
+ (tab=='home'?home():tab=='log'?log():tab=='cal'?cal()+insights()+past():tab=='play'?play():tab=='guide'?guide.map(g=>card('',`<details><summary>${t(g[0][0],g[0][1])}</summary><p>${t(g[1][0],g[1][1])}</p></details>`)).join(''):share());
+ nav.innerHTML=[['home','','Home','الرئيسية'],['log','','Log','تسجيل'],['play','','Play','العبي'],['cal','','Calendar','التقويم'],['guide','','Guide','دليل'],['share','','Share','مشاركة']].map(([k,i,a,b])=>`<button data-go="${k}" class="${tab==k?'on':''}"><span>${svg(ic[k])}</span>${t(a,b)}</button>`).join('')
+}
+let ac;
+function sfx(n){if(S.mute)return;try{
+ ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!='running')ac.resume();
+ const now=ac.currentTime;
+ const env=(v,at,len)=>{const g=ac.createGain();g.gain.setValueAtTime(.001,at);g.gain.exponentialRampToValueAtTime(v,at+.012);g.gain.exponentialRampToValueAtTime(.001,at+len);g.connect(ac.destination);return g};
+ const tone=(a,b,len,v,d=0,type='sine')=>{const o=ac.createOscillator(),at=now+d;o.type=type;o.frequency.setValueAtTime(a,at);o.frequency.exponentialRampToValueAtTime(b,at+len);o.connect(env(v,at,len));o.start(at);o.stop(at+len)};
+ const noise=(type,a,b,len,v,d=0)=>{const s=ac.createBufferSource(),buf=ac.createBuffer(1,Math.ceil(ac.sampleRate*len),ac.sampleRate),x=buf.getChannelData(0),f=ac.createBiquadFilter(),at=now+d;for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;s.buffer=buf;f.type=type;f.frequency.setValueAtTime(a,at);f.frequency.exponentialRampToValueAtTime(b,at+len);s.connect(f);f.connect(env(v,at,len));s.start(at)};
+ if(n=='pop')tone(300,900,.09,.35);
+ if(n=='drop'){tone(500,1500,.12,.3);tone(900,1900,.08,.15,.09)}
+ if(n=='page'){noise('bandpass',900,4500,.22,.25);noise('highpass',3000,1500,.12,.12,.14)}
+ if(n=='boom'){noise('lowpass',2500,80,1,.6);tone(140,35,.8,.6)}
+ if(n=='yay'){[523,659,784,1047].forEach((f,i)=>tone(f,f,i==3?.6:.15,.25,i*.11,'triangle'));tone(600,1300,.5,.12,.45)}
+ const voice=(pts,d,len,v,type='sine',rate=0,depth=0)=>{const o=ac.createOscillator(),at=now+d;o.type=type;pts.forEach((f,i)=>i?o.frequency.linearRampToValueAtTime(f,at+len*i/(pts.length-1)):o.frequency.setValueAtTime(f,at));
+  if(rate){const l=ac.createOscillator(),g=ac.createGain();l.frequency.value=rate;g.gain.value=depth;l.connect(g);g.connect(o.frequency);l.start(at);l.stop(at+len)}
+  const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=type=='sine'?6000:1100;o.connect(f);f.connect(env(v,at,len));o.start(at);o.stop(at+len)};
+ if(n=='m0')[0,1,2,3,4].forEach(i=>voice([600+i*60,950+i*60,700+i*60],i*.12,.11,.25,'triangle'));
+ if(n=='m1'){voice([520,660],0,.18,.25,'triangle');voice([660,990],.2,.35,.25,'triangle')}
+ if(n=='m2'){voice([220,205],0,.25,.3,'sawtooth');voice([200,245],.3,.45,.3,'sawtooth')}
+ if(n=='m3'){voice([392,370],0,.35,.25,'sawtooth');voice([349,330],.4,.35,.25,'sawtooth');voice([311,230],.8,.9,.25,'sawtooth',6,9)}
+ if(n=='m4'){voice([110,190,80],0,.9,.4,'sawtooth',28,35);noise('lowpass',900,200,.8,.2)}
+ if(n=='m5')for(const d of[0,2.1]){voice([65,95,70],d,1,.5,'sawtooth',24,25);noise('lowpass',300,700,1,.2,d);voice([900,1500,650],d+1.05,.95,.15,'sine',11,160)}
+}catch(e){}}
+document.addEventListener('click',ev=>{
+ if(ev.target.closest('.ring .blob'))return sfx('pop');
+ const b=ev.target.closest('button');if(!b)return;const q=b.dataset;
+ if(b.classList.contains('pop')){if(!b.disabled){sfx('pop');if(popped==11)setTimeout(()=>sfx('yay'),150)}}
+ else if(q.w){sfx('drop');if(+q.w==8&&(S.days[today()]||{}).w!==8)setTimeout(()=>sfx('yay'),250)}
+ else if(q.m)sfx('m'+q.m);
+ else if(q.k||q.x)sfx('pop');
+ else if((q.go&&q.go!=tab)||(q.d&&q.d<=today()))sfx('page');
+},true);
+document.addEventListener('click',async ev=>{
+ const blob=ev.target.closest('.ring .blob');
+ if(blob){blob.classList.remove('squish');void blob.offsetWidth;blob.classList.add('squish');blob.querySelector('b').textContent='♥';const j=document.getElementById('joke');j.textContent=t(...jokes[Math.random()*jokes.length|0]);return}
+ const b=ev.target.closest('button');if(!b)return;
+ if(b.id=='yes'){boom();return}
+ if(b.id=='no'){if(++noCount>=10){b.textContent=t('Yes','نعم');b.classList.add('on');setTimeout(boom,500);return}
+  const a=b.parentNode;let x,y=b.offsetTop,nx,ny;x=b.offsetLeft;for(let i=0;i<20;i++){nx=Math.random()*(a.clientWidth-b.offsetWidth);ny=75+Math.random()*(a.clientHeight-75-b.offsetHeight);if(Math.hypot(nx-x,ny-y)>80)break}b.style.left=nx+'px';b.style.top=ny+'px';return}
+ if(b.classList.contains('pop')){if(!b.disabled){b.disabled=true;b.innerHTML=face(0,30);b.classList.add('full');if(++popped==12)party()}return}const q=b.dataset,d=S.days[sel]||{};
+ if(q.x){const i=+q.x,a=d.x||[];d.x=a.includes(i)?a.filter(v=>v!=i):[...a,i];S.days[sel]=d;save()}
+ else if(q.k){const L=S.stk||['heart','star'];S.stk=L.includes(q.k)?L.filter(v=>v!=q.k):[...L,q.k];save()}
+ else if(b.id=='mute'){S.mute=!S.mute;save()}
+ else if(b.id=='glow'){S.glow=S.glow===false;save()}
+ else if(q.w){const k=today(),o=S.days[k]||{};o.w=o.w===+q.w?+q.w-1:+q.w;S.days[k]=o;save();if(o.w===8)party()}
+ else if(q.go){tab=q.go;if(tab=='log')sel=today()}
+ else if(q.d){if(q.d>today())return;sel=q.d;tab='log'}
+ else if(q.mo)month+=+q.mo;
+ else if(q.p||q.m||q.s){const before=logged();if(q.p)d.p=+q.p;if(q.m)d.m=+q.m;if(q.s){const i=+q.s,a=d.s||[];d.s=a.includes(i)?a.filter(v=>v!=i):[...a,i]}S.days[sel]=d;save();if(logged()>before&&goals.some(g=>g[0]==logged()))party()}
+ else if(b.id=='lang'){S.lang=t('ar','en');img='';save()}
+ else if(b.id=='snap')snapshot();
+ else if(b.id=='send'){try{const f=new File([await(await fetch(img)).blob()],'love.png',{type:'image/png'});await navigator.share({files:[f]})}catch(e){}return}
+ else if(b.id=='copy'){const v=JSON.stringify(S);try{await navigator.clipboard.writeText(v);msg.textContent=t('Copied','تم النسخ')}catch(e){back.value=v;msg.textContent=t('Select the text and copy it','حددي النص وانسخيه')}return}
+ else if(b.id=='restore'){try{const v=JSON.parse(back.value);if(!v.days)throw 0;S={...S,...v,days:{...S.days,...v.days}};save()}catch(e){msg.textContent=t('That backup isn’t complete. Paste all of it.','النسخة غير كاملة. ألصقيها كلها.');return}}
+ draw()
+});
+document.addEventListener('input',e=>{const el=e.target;
+ if(el.id=='note'){(S.days[sel]=S.days[sel]||{}).n=el.value;save()}
+ if(el.id=='partner'){S.partner=el.value;save()}
+});
+document.addEventListener('change',e=>{if(e.target.id=='date'&&e.target.value){sel=e.target.value;draw()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+draw();
+let curDay=today();
+setInterval(()=>{const n=today();if(n!=curDay){if(sel==curDay)sel=n;curDay=n;month=0;draw()}},15000);
+</script></body></html>
